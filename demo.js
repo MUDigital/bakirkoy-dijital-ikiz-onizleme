@@ -97,7 +97,7 @@ function plain(btn){var t=btn.textContent.trim(),here=cur.getAttribute('data-nam
     if(btn.querySelector('circle[r="5"]')){userMenu(btn);return}}
   toast('Bu işlem demo sürümünde gösterim amaçlıdır.')}
 function userMenu(btn){closePop();var r=btn.getBoundingClientRect(),c=cur.getBoundingClientRect(),p=el('div',{id:'dp',role:'menu'});p.setAttribute('style','left:'+((r.right-c.left)/sc-200)+'px;top:'+((r.bottom-c.top)/sc+4)+'px;width:200px');
-  var a=el('div',{role:'menuitem',tabindex:'0'},D.key==='pb'?'ziraat.muhendisi':'harita.muhendisi');a.style.color='#5c706d';p.appendChild(a);
+  var a=el('div',{role:'menuitem',tabindex:'0'},D.key==='pb'?'mühendis':'mühendis');a.style.color='#5c706d';p.appendChild(a);
   var b=el('div',{role:'menuitem',tabindex:'0'},'Çıkış yap');b.onclick=function(){location.href='index.html#01'};b.onkeydown=function(e){if(e.key==='Enter')b.onclick()};p.appendChild(b);cur.appendChild(p);b.focus()}
 function note(h,t){var d=el('div',{id:'dd',role:'dialog','aria-modal':'true','aria-labelledby':'ddh'}),b=el('div');b.appendChild(el('h2',{id:'ddh'},h));b.appendChild(el('p',null,t));var k=el('button',{type:'button'},'Tamam');b.appendChild(k);d.appendChild(b);document.body.appendChild(d);k.focus();k.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==='Escape')d.remove();if(e.key==='Tab'){e.preventDefault();k.focus()}}}
 var nav=0;var HOME={pb:'03',fi:'01'}[D.key];function back(){if(nav>0)history.back();else if(cur.getAttribute('data-name')!==HOME)go(HOME);else toast('Ana harita ekranındasınız.')}
