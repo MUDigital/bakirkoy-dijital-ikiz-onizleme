@@ -44,7 +44,7 @@ function openSel(i){closePop();var s=i.querySelector('span.grow'),r=i.getBoundin
   cur.appendChild(p);(p.querySelector('[aria-selected=true]')||p.firstChild).focus()}
 var CHK='<svg class="ic" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 var fileIn=el('input',{type:'file',accept:'image/*',style:'display:none','aria-hidden':'true',tabindex:'-1'}),fileNext=null;document.body.appendChild(fileIn);
-fileIn.addEventListener('change',function(){if(!fileIn.files.length)return;var n=fileIn.files[0].name;fileIn.value='';toast('“'+n+'” seçildi. Demo sürümünde dosya yüklenmez.');if(fileNext)go(fileNext)});
+fileIn.addEventListener('change',function(){if(!fileIn.files.length)return;var n=fileIn.files[0].name;fileIn.value='';var dz=cur.querySelector('.drop');if(dz&&!fileNext){var ls=dz.querySelectorAll('div');if(ls[0])ls[0].textContent=n;if(ls[1])ls[1].textContent='Seçildi · demo sürümünde yüklenmez'}toast('“'+n+'” seçildi. Demo sürümünde dosya yüklenmez.');if(fileNext)go(fileNext)});
 function zoom(map,f){var z=f===0?1:Math.min(2,Math.max(1,(+map.getAttribute('data-z')||1)*f));map.setAttribute('data-z',z);var w=map.offsetWidth/2,h=map.offsetHeight/2;
   [].forEach.call(map.querySelectorAll('.mapbg,.mov'),function(m){m.style.transformOrigin=(w-m.offsetLeft)+'px '+(h-m.offsetTop)+'px';m.style.transform=z===1?'':'scale('+z+')'})}
 // form öğeleri ve yerel işlemler: true dönerse tıklama burada biter
@@ -60,7 +60,7 @@ function control(e,h){var t=e.target,x;
     if(h&&h[2]*h[3]<=4*x.offsetWidth*x.offsetHeight)return false;
     if(x.textContent.trim()){toast('Görünüm değiştirme demo sürümünde kapalı.');return true}
     if(map&&d.indexOf('M5 12h14')===0){zoom(map,x.querySelectorAll('path').length>1?1.25:0.8);return true}
-    if(map&&d.indexOf('M15 21')===0){zoom(map,0);return true}
+    if(map&&d.indexOf('M15 21')===0){if((+map.getAttribute('data-z')||1)===1)toast('Harita başlangıç görünümünde.');zoom(map,0);return true}
     toast('Konum bulma demo sürümünde kapalı.');return true}
   return false}
 var DOT='';function radioDots(g){[].forEach.call(g.querySelectorAll('.rdo'),function(r){var b=r.querySelector('.rdb');if(!b)return;if(!DOT&&b.innerHTML.trim())DOT=b.innerHTML;});[].forEach.call(g.querySelectorAll('.rdo'),function(r){var b=r.querySelector('.rdb');if(b)b.innerHTML=r.classList.contains('on')?DOT:''})}
@@ -69,9 +69,11 @@ var DOT='';function radioDots(g){[].forEach.call(g.querySelectorAll('.rdo'),func
 function choose(e){var x=e.target.closest('.sg,.tb');if(!x)return false;[].forEach.call(x.parentNode.children,function(c){c.classList.toggle('on',c===x)});return true}
 // bağlantısı olmayan düğmeler
 var ROUTE={pb:{'Yönetime dön':'02','Sorguyu değiştir':'04','Yeni ağaç':'13','Rapor oluştur':'11','Raporu oluştur':'11','Sorgula':'06','Haritayı aç':'03','Bilgileri tamamla':'08','Kaydı aç':'07'},
- fi:{'Yönetime dön':'index.html#02','Rapor oluştur':'09','Raporu oluştur':'09','Sorguyu değiştir':'02','Başka sokak':'02','Yeniden düzelt':'06','Kayıtlı ızgarayı aç':'04','Haritayı aç':'01'}}[D.key];
+ fi:{'Yönetime dön':'08','Rapor oluştur':'09','Raporu oluştur':'09','Sorguyu değiştir':'02','Başka sokak':'02','Yeniden düzelt':'06','Kayıtlı ızgarayı aç':'04','Haritayı aç':'01'}}[D.key];
 function plain(btn){var t=btn.textContent.trim(),here=cur.getAttribute('data-name');
+  var trw=btn.closest('.tr');if(trw){var rr=rowTo(trw);if(rr===true)return;if(rr){jump(rr);return}}
   if(/opacity/.test(btn.getAttribute('style')||'')){toast('Bu düğme şu an pasif. Gerekli alanlar dolunca açılır.');return}
+  if(t==='Sorgula'&&D.key==='pb'&&/Kaldırım/.test((cur.querySelector('.tb.on')||{textContent:''}).textContent)){if(here!=='17')go('17');else toast('Sonuçlar güncel.');return}
   if(ROUTE[t]&&ROUTE[t]!==here){if(/\.html/.test(ROUTE[t]))location.href=ROUTE[t];else go(ROUTE[t]);return}
   if(/^Yine de ekle$/.test(t)){demo(null);return}
   if(/^Yeniden ölç$/.test(t)){if(ORIG[here]!=null){cur.innerHTML=ORIG[here];initEd(cur);rehs(here)}toast('Ölçüm sıfırlandı.');return}
@@ -86,6 +88,10 @@ function plain(btn){var t=btn.textContent.trim(),here=cur.getAttribute('data-nam
   if(/kopyala/i.test(t)){toast('Sonuç panoya kopyalandı.');return}
   if(/indir|aktar/i.test(t)){note('Demo sürümünde dosya indirilmez','Gerçek sistemde bu düğme dosyayı bilgisayarınıza indirir.');return}
   if(/Yol tarifi/.test(t)){toast('Yol tarifi demo sürümünde kapalı.');return}
+  if(/^Şimdi eşitle$/.test(t)){toast('Demo sürümünde eşitleme yapılmaz.');return}
+  if(/^Tümünü gör$/.test(t)){toast('Listenin tamamı gösteriliyor.');return}
+  if(/^Geçmiş$/.test(t)){toast('Kayıt geçmişi aşağıda listelenir.');return}
+  if(/^Sütunlar$/.test(t)){toast('Sütun seçimi demoda yer almıyor.');return}
   if(!t){var d=(btn.querySelector('path,circle')||{getAttribute:function(){return''}}).getAttribute('d')||'';
     if(d.indexOf('M18 6')===0){back();return}
     if(btn.querySelector('circle[r="5"]')){userMenu(btn);return}}
@@ -94,7 +100,7 @@ function userMenu(btn){closePop();var r=btn.getBoundingClientRect(),c=cur.getBou
   var a=el('div',{role:'menuitem',tabindex:'0'},D.key==='pb'?'ziraat.muhendisi':'harita.muhendisi');a.style.color='#5c706d';p.appendChild(a);
   var b=el('div',{role:'menuitem',tabindex:'0'},'Çıkış yap');b.onclick=function(){location.href='index.html#01'};b.onkeydown=function(e){if(e.key==='Enter')b.onclick()};p.appendChild(b);cur.appendChild(p);b.focus()}
 function note(h,t){var d=el('div',{id:'dd',role:'dialog','aria-modal':'true','aria-labelledby':'ddh'}),b=el('div');b.appendChild(el('h2',{id:'ddh'},h));b.appendChild(el('p',null,t));var k=el('button',{type:'button'},'Tamam');b.appendChild(k);d.appendChild(b);document.body.appendChild(d);k.focus();k.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==='Escape')d.remove();if(e.key==='Tab'){e.preventDefault();k.focus()}}}
-var nav=0;function back(){if(nav>0)history.back();else toast('Geri dönülecek ekran yok.')}
+var nav=0;var HOME={pb:'03',fi:'01'}[D.key];function back(){if(nav>0)history.back();else if(cur.getAttribute('data-name')!==HOME)go(HOME);else toast('Ana harita ekranındasınız.')}
 // ekranlar arası geçiş alanları (klavye için odaklanabilir, fare için konum testi)
 function rehs(id){(D.hot[id]||[]).forEach(function(h){if(!shots[h[4]])return;var a=el('a',{class:'hs',href:'#'+h[4],'aria-label':'Devam: ekran '+h[4],style:'left:'+h[0]+'px;top:'+h[1]+'px;width:'+h[2]+'px;height:'+h[3]+'px'});a._h=h;shots[id].appendChild(a)})}
 for(var id in shots)rehs(id);
@@ -126,7 +132,25 @@ document.addEventListener('click',function(e){
   if(h||(btn&&SAVE.test(btn.textContent))){act(h,btn);return}
   if(choose(e))return;
   if(btn){plain(btn);return}
-  if(e.target.closest('.rt,.si')){toast('Bu bölüm demoda yer almıyor.');return}});
+  var x;
+  if((x=e.target.closest('.rt'))){var k=x.innerHTML,to=TOOL[k];if(to&&to!==cur.getAttribute('data-name'))go(to);else if(x.classList.contains('on'))toast('Bu araç zaten açık.');else toast('Bu araç platformun ortak aracıdır, demo kapsamında değil.');return}
+  if((x=e.target.closest('.si'))){var t=x.textContent.trim(),to2=SIDE[t];if(to2)jump(to2);else if(t==='Hesabım')toast('Hesap ayarları demoda yer almıyor.');else toast('“'+t+'” bölümü demoda yer almıyor.');return}
+  if((x=e.target.closest('.ly,.tr'))){var r=rowTo(x);if(r===true)return;if(r){jump(r);return}}
+  if(e.target.closest('.cx'))return;});
+var TOOL={};[].forEach.call(document.querySelectorAll('.shot'),function(s){var id=s.getAttribute('data-name');if(/^[HB]/.test(id))return;[].forEach.call(s.querySelectorAll('.rt.on'),function(r){if(!TOOL[r.innerHTML])TOOL[r.innerHTML]=id})});
+var SIDE={'Ana sayfa':'index.html#02','Projeler':'index.html#02','Park ve Bahçeler':'index.html#15','Fen İşleri':'fen-isleri.html#08'};
+function jump(u){var m=/^(.*\.html)#(.*)$/.exec(u);if(!m){go(u);return}var here=(location.pathname.split('/').pop()||'index.html');if(m[1]===here){if(m[2]!==cur.getAttribute('data-name'))go(m[2])}else location.href=u}
+function rowTo(x){var t=x.textContent;if(x.closest('.ov,.dlg'))return null;
+  if(D.key==='pb'){if(/Park ve Bahçeler envanteri/.test(t))return '03';if(/Yol ve altyapı envanteri/.test(t))return 'fen-isleri.html#01';
+    if(/Eksik bilgi|Tür girilmedi/.test(t))return 'B4';if(/Ağaç [A-Z]-|Oyun grubu O-/.test(t))return /^(16|18|19|20)/.test(cur.getAttribute('data-name'))?'16':'07';if(/Kaldırım K-/.test(t))return '17';
+    if(x.classList.contains('tr')){toast('Bu kayıt demoda yer almıyor.');return true}}
+  else{if(/^\s*(Box|Izgara|Baca|Yol kapağı|Yol YT)/.test(t))return '04';if(/Örnek .*(Sokak|Cadde)/.test(t)&&!/^\s*(Box|Izgara|Baca)/.test(t))return '03';
+    if(/Ada \d+, parsel/.test(t)){toast('Parsel haritada vurgulandı.');return true}if(/sokak$/.test(t.trim())){toast('Bu yol tipindeki sokaklar haritada vurgulandı.');return true}}
+  return null}
+// yönetim menüsüne öbür müdürlüğü ve projeler listesine Fen İşleri projesini ekle
+[].forEach.call(document.querySelectorAll('.shot .sgp'),function(g){var tt=g.querySelector('.sgt');if(!tt||tt.textContent.trim()!=='Müdürlükler')return;var it=g.querySelector('.si');if(!it)return;var other=D.key==='pb'?'Fen İşleri':'Park ve Bahçeler';if(g.textContent.indexOf(other)>-1)return;var c=it.cloneNode(true);c.classList.remove('on');c.querySelector('span').textContent=other;if(D.key==='pb')g.appendChild(c);else g.insertBefore(c,it)});
+if(D.key==='pb'&&shots['02']){var rw=[].filter.call(shots['02'].querySelectorAll('.tr'),function(r){return /Park ve Bahçeler envanteri/.test(r.textContent)})[0];if(rw){var c2=rw.cloneNode(true);c2.innerHTML=c2.innerHTML.replace(/Park ve Bahçeler envanteri/g,'Yol ve altyapı envanteri').replace(/Park ve Bahçeler/g,'Fen İşleri');rw.parentNode.insertBefore(c2,rw.nextSibling);[].forEach.call(shots['02'].querySelectorAll('div,span'),function(n){if(!n.children.length&&/^1–3 \/ 3 kayıt$/.test(n.textContent.trim()))n.textContent='1–4 / 4 kayıt'})}}
+[].forEach.call(document.querySelectorAll('.shot:not(.imgscr)'),function(s){ORIG[s.getAttribute('data-name')]=s.innerHTML.replace(/<a class="hs"[^>]*><\/a>/g,'')});
 document.addEventListener('mousemove',function(e){if(cur)cur.classList.toggle('ptr',(!!hit(e)||!!e.target.closest('.btn,.cb,.sw,.sg,.tb,.rdo,.cx,.lh,.drop,.rt,.si,.inp'))&&!e.target.closest('[contenteditable]'))});
 // demo menüsü
 var m=el('div',{id:'dm'}),mb=el('button',{type:'button','aria-expanded':'false','aria-haspopup':'true'},'Demo'),mp=el('div');
