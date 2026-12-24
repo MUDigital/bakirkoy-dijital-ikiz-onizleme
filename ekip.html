@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dijital İkiz · Ekran önizlemesi</title>
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--fg:#272725;--mu:#5c706d;--pri:#237568;--pri-d:#195b50;--acc:#e3f1ec;--bd:#d3e4df;--warn-bg:#faf0dc;--warn:#805719;--err:#b93636}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg);display:flex;flex-direction:column}
+a{color:var(--pri-d)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:8px 12px;border-radius:6px}
+.ban{background:var(--warn-bg);color:var(--warn);font-size:13px;padding:6px 16px;text-align:center}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:600}
+h1 small{font-weight:400;color:var(--mu);font-size:13px;margin-left:6px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:#fff}
+.seg a,.seg button{padding:7px 14px;min-height:36px;border:0;background:none;text-decoration:none;color:var(--fg);cursor:pointer;white-space:nowrap;display:flex;align-items:center}
+.seg a+a,.seg button+button{border-left:1px solid var(--bd)}
+.seg [aria-current=true],.seg [aria-pressed=true]{background:var(--pri);color:#fff}
+.sp{flex:1}
+main{flex:1;min-height:0;display:grid;grid-template-columns:264px minmax(0,1fr) 400px}
+main.nonote{grid-template-columns:264px minmax(0,1fr)}
+main.nonote #note{display:none}
+main.page{display:block;overflow:auto}
+nav#list,#note{background:var(--card);overflow:auto;padding:12px}
+nav#list{border-right:1px solid var(--bd)}
+#note{border-left:1px solid var(--bd);padding:20px}
+nav h2{font-size:12px;font-weight:600;color:var(--mu);margin:14px 8px 4px;text-transform:none}
+nav a{display:flex;gap:8px;padding:7px 8px;border-radius:6px;text-decoration:none;color:var(--fg);font-size:14px;line-height:20px}
+nav a:hover{background:var(--bg)}
+nav a[aria-current=true]{background:var(--acc);color:var(--pri-d);font-weight:600}
+nav a b{flex:none;width:30px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mu)}
+nav a[aria-current=true] b{color:var(--pri-d)}
+#stage{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.top{width:100%;max-width:1440px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.top h2{margin:0;font-size:20px;line-height:28px;font-weight:600}
+.top p{margin:0;color:var(--mu)}
+.nav2{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--bd);border-radius:6px;background:#fff;text-decoration:none;color:var(--fg);cursor:pointer}
+.btn:hover{background:var(--acc)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.scr{position:relative;width:100%;background:#fff;border:1px solid var(--bd);border-radius:8px;overflow:hidden;box-shadow:0 4px 12px -6px rgba(0,0,0,.15)}
+.scr img{display:block;width:100%;height:auto}
+.scr a{position:absolute;border-radius:6px}
+.scr.show a,.scr.flash a{background:rgba(35,117,104,.18);box-shadow:inset 0 0 0 2px var(--pri)}
+.scr.flash a{transition:background .15s}
+.hint{color:var(--mu);font-size:13px;max-width:1440px;width:100%;margin:0}
+#note h2{font-size:20px;line-height:28px;margin:0 0 14px;font-weight:600}
+#note h3,.card h3{font-size:14px;line-height:20px;color:var(--pri);margin:14px 0 4px;font-weight:600}
+#note ul,.card ul{margin:0;padding-left:18px}
+#note p,.card p{margin:0}
+.q{background:var(--warn-bg);border-radius:8px;padding:12px;margin-top:14px}
+.q h3{color:var(--warn)!important;margin-top:0!important}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.wrap>h2{font-size:24px;line-height:32px;margin:0 0 6px}
+.wrap>p{color:var(--mu);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.card h2{font-size:18px;line-height:26px;margin:0 0 6px}
+.card>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:28px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.cnt{color:var(--mu);font-size:13px}
+.mod{display:flex;flex-direction:column;gap:10px}
+.mod img{width:100%;height:auto;border:1px solid var(--bd);border-radius:8px}
+#pick{display:none}
+@media (max-width:1180px){main,main.nonote{display:block;overflow:auto}nav#list{display:none}#pick{display:block;width:100%;max-width:1440px;min-height:44px;border:1px solid var(--bd);border-radius:6px;background:#fff;padding:8px}#note{border-left:0;border-top:1px solid var(--bd)}#stage{overflow:visible;padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="ban" role="note">Ekip görünümü: ekranlar, geliştirici notları ve açık kararlar. Müşteri demosu için <a href="index.html">buraya</a> geçin.</div>
+<header>
+  <h1>Bakırköy Dijital İkiz <small>Ekran önizlemesi</small></h1>
+  <div class="seg" id="mods" role="navigation" aria-label="Müdürlük"></div>
+  <div class="seg" id="views" role="navigation" aria-label="Görünüm"></div>
+  <span class="sp"></span>
+  <div class="seg" id="tog">
+    <button type="button" id="tHot" aria-pressed="false">Tıklanabilir alanlar</button>
+    <button type="button" id="tNote" aria-pressed="true">Geliştirici notu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.DATA,M={},main=document.getElementById('main'),st={hot:false,note:true};
+D.mods.forEach(function(m){M[m.key]=m;m.order=[].concat.apply([],m.groups.map(function(g){return g[1]}))});
+var SEC=[['a','Ne yapar'],['d','Davranış'],['v','Veri ve kurallar'],['s','Durumlar'],['e','Erişilebilirlik'],['k','KVKK']];
+function el(t,a,k){var e=document.createElement(t);for(var x in a||{}){if(x==='text')e.textContent=a[x];else if(a[x]!=null)e.setAttribute(x,a[x])}(k||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+function items(h,l){var f=document.createDocumentFragment();f.appendChild(el('h3',{text:h}));if(l.length===1)f.appendChild(el('p',{text:l[0]}));else f.appendChild(el('ul',{},l.map(function(x){return el('li',{text:x})})));return f}
+function route(){var h=location.hash.replace(/^#\/?/,'').split('/');var m=M[h[0]];if(!m)return{v:'home'};if(h[1]==='kararlar'||h[1]==='kurallar')return{m:m,v:h[1]};var id=m.screens[h[1]]?h[1]:m.order[0];return{m:m,v:'scr',id:id}}
+function head(r){var a=document.getElementById('mods');a.textContent='';
+  a.appendChild(el('a',{href:'#',text:'Başlangıç','aria-current':r.v==='home'?'true':null}));
+  D.mods.forEach(function(m){a.appendChild(el('a',{href:'#'+m.key+'/'+m.order[0],text:m.name,'aria-current':r.m===m?'true':null}))});
+  var v=document.getElementById('views');v.textContent='';v.hidden=!r.m;document.getElementById('tog').hidden=r.v!=='scr';
+  if(r.m)[['scr','Ekranlar',r.m.order[0]],['kararlar','Açık kararlar','kararlar'],['kurallar','Ortak kurallar','kurallar']].forEach(function(x){v.appendChild(el('a',{href:'#'+r.m.key+'/'+x[2],text:x[1],'aria-current':r.v===x[0]?'true':null}))})}
+function home(){main.className='page';var w=el('div',{class:'wrap'},[el('h2',{text:'Ekran önizlemesi'}),el('p',{text:'Dijital İkiz platformunun müdürlük ekranları. Bir ekrandaki düğmeye tıklayınca akıştaki sonraki ekran açılır. Her ekranın yanında geliştirme ekibi için kurallar, “Açık kararlar” sayfasında ise yanıt bekleyen konular yer alır.'})]);
+  w.appendChild(el('div',{class:'grid'},D.mods.map(function(m){var n=m.order.length,f=m.order[0];return el('div',{class:'card mod'},[el('a',{href:'#'+m.key+'/'+f,'aria-label':m.name+' ekranlarını aç'},[el('img',{src:'img/'+m.key+'-'+(m.key==='pb'?'06':'03')+'.webp',alt:'',width:1440,height:900,loading:'lazy'})]),el('h2',{text:m.name}),el('p',{text:m.intro}),el('p',{class:'cnt',text:n+' ekran · '+qs(m).length+' açık karar'}),el('div',{class:'nav2'},[el('a',{class:'btn',href:'#'+m.key+'/'+f,text:'Ekranları aç'}),el('a',{class:'btn',href:'#'+m.key+'/kararlar',text:'Açık kararlar'})])])})));
+  w.appendChild(el('p',{class:'cnt',style:'margin-top:24px',text:'Son güncelleme: '+D.built+'. Ekranlar 1440×900 masaüstü ve 1024×768 yatay tablet için çizildi.'}));main.textContent='';main.appendChild(w)}
+function qs(m){var o=[];m.order.forEach(function(id){var n=m.screens[id].n;(n&&n.q||[]).forEach(function(q){o.push([id,q])})});return o}
+function kararlar(m){main.className='page';var w=el('div',{class:'wrap'},[el('h2',{text:m.name+': açık kararlar'}),el('p',{text:'Geliştirme başlamadan veya ilgili ekran kodlanmadan önce yanıtlanması gereken konular. Ekran numarasına tıklayınca ilgili ekran açılır.'})]);
+  if(m.cr){w.appendChild(el('h3',{text:'Müdürlük ve İdare kararı bekleyen kapsam konuları',style:'margin:0 0 8px'}));w.appendChild(el('table',{},[el('thead',{},[el('tr',{},[el('th',{scope:'col',text:'Kod'}),el('th',{scope:'col',text:'Konu'}),el('th',{scope:'col',text:'Gereken karar veya veri'})])]),el('tbody',{},m.cr.map(function(c){return el('tr',{},c.map(function(x){return el('td',{text:x})}))}))]))}
+  var q=qs(m);w.appendChild(el('h3',{text:'Ekranlara bağlı konular ('+q.length+')',style:'margin:0 0 8px'}));
+  w.appendChild(el('table',{},[el('thead',{},[el('tr',{},[el('th',{scope:'col',text:'Ekran'}),el('th',{scope:'col',text:'Karar bekleyen konu'})])]),el('tbody',{},q.map(function(x){return el('tr',{},[el('td',{},[el('a',{href:'#'+m.key+'/'+x[0],text:x[0]+' '+m.screens[x[0]].t})]),el('td',{text:x[1]})])}))]));
+  var cq=[];m.common.forEach(function(c){c[1].forEach(function(s){if(s[0]==='Karar bekleyen')s[1].forEach(function(t){cq.push([c[0],t])})})});
+  if(cq.length){w.appendChild(el('h3',{text:'Bütün ekranları etkileyen konular',style:'margin:0 0 8px'}));w.appendChild(el('table',{},[el('thead',{},[el('tr',{},[el('th',{scope:'col',text:'Başlık'}),el('th',{scope:'col',text:'Karar bekleyen konu'})])]),el('tbody',{},cq.map(function(x){return el('tr',{},[el('td',{text:x[0]}),el('td',{text:x[1]})])}))]))}
+  main.textContent='';main.appendChild(w)}
+function kurallar(m){main.className='page';var w=el('div',{class:'wrap'},[el('h2',{text:m.name+': ortak kurallar'}),el('p',{text:'Bütün ekranlarda geçerli kurallar. Ekrana özel notlar her ekranın yanındadır.'})]);
+  w.appendChild(el('div',{class:'grid'},m.common.map(function(c){var d=el('div',{class:'card'},[el('h2',{text:c[0]})]);c[1].forEach(function(s){if(s[0]==='Karar bekleyen'){var b=el('div',{class:'q'});b.appendChild(items(s[0],s[1]));d.appendChild(b)}else d.appendChild(items(s[0],s[1]))});return d})));main.textContent='';main.appendChild(w)}
+function screen(m,id){var s=m.screens[id],i=m.order.indexOf(id),pv=m.order[i-1],nx=m.order[i+1];main.className=st.note?'':'nonote';main.textContent='';
+  var nav=el('nav',{id:'list','aria-label':m.name+' ekranları'});var pick=el('select',{id:'pick','aria-label':'Ekran seç'});
+  m.groups.forEach(function(g){nav.appendChild(el('h2',{text:g[0]}));var og=el('optgroup',{label:g[0]});g[1].forEach(function(x){nav.appendChild(el('a',{href:'#'+m.key+'/'+x,'aria-current':x===id?'true':null},[el('b',{text:x}),el('span',{text:m.screens[x].t})]));var o=el('option',{value:x,text:x+'  '+m.screens[x].t});if(x===id)o.selected=true;og.appendChild(o)});pick.appendChild(og)});
+  pick.onchange=function(){location.hash=m.key+'/'+pick.value};
+  var box=el('div',{class:'scr'+(st.hot?' show':''),style:'max-width:'+s.w+'px'},[el('img',{src:'img/'+m.key+'-'+id+'.webp',width:s.w,height:s.h,alt:id+' '+s.t+'. '+s.d})]);
+  s.hot.forEach(function(h){box.appendChild(el('a',{href:'#'+m.key+'/'+h[4],'aria-label':h[4]+' '+m.screens[h[4]].t+' ekranına git',title:h[4]+' '+m.screens[h[4]].t,style:'left:'+h[0]/s.w*100+'%;top:'+h[1]/s.h*100+'%;width:'+h[2]/s.w*100+'%;height:'+h[3]/s.h*100+'%'}))});
+  box.addEventListener('click',function(e){if(e.target.tagName==='A'||!s.hot.length)return;box.classList.add('flash');setTimeout(function(){box.classList.remove('flash')},700)});
+  var stage=el('div',{id:'stage'},[pick,el('div',{class:'top'},[el('div',{},[el('h2',{text:id+'  '+s.t}),el('p',{text:s.d})]),el('span',{class:'sp'}),el('div',{class:'nav2'},[el('a',{class:'btn',href:pv?'#'+m.key+'/'+pv:null,'aria-disabled':pv?null:'true',text:'← Önceki'}),el('a',{class:'btn',href:nx?'#'+m.key+'/'+nx:null,'aria-disabled':nx?null:'true',text:'Sonraki →'})])]),box,
+    el('p',{class:'hint',text:s.hot.length?'Bu ekranda '+s.hot.length+' tıklanabilir alan var. Boş bir yere tıklarsanız alanlar kısa süre vurgulanır.':'Bu ekranda başka ekrana giden bağlantı yok. Listeden veya “Sonraki” ile devam edin.'})]);
+  var note=el('aside',{id:'note','aria-label':'Geliştirici notu'});note.appendChild(el('h2',{text:'Geliştirici notu · '+id}));
+  var n=s.n;if(!n&&s.base){n=null;note.appendChild(el('p',{},[document.createTextNode('Bu ekran bir ara durumdur. Kurallar için bakınız: '),el('a',{href:'#'+m.key+'/'+s.base,text:s.base+' '+m.screens[s.base].t}),document.createTextNode('.')]))}
+  if(n){SEC.forEach(function(x){if(n[x[0]])note.appendChild(items(x[1],n[x[0]]))});if(n.q){var b=el('div',{class:'q'});b.appendChild(items('Karar bekleyen',n.q));note.appendChild(b)}}
+  main.appendChild(nav);main.appendChild(stage);main.appendChild(note);var c=nav.querySelector('[aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'});
+  document.onkeydown=function(e){if(e.altKey||e.ctrlKey||e.metaKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&nx)location.hash=m.key+'/'+nx;if(e.key==='ArrowLeft'&&pv)location.hash=m.key+'/'+pv}}
+function render(){var r=route();document.onkeydown=null;head(r);document.title=(r.v==='scr'?r.id+' '+r.m.screens[r.id].t+' · '+r.m.name:r.m?r.m.name:'Başlangıç')+' · Dijital İkiz ekran önizlemesi';
+  if(r.v==='home')home();else if(r.v==='kararlar')kararlar(r.m);else if(r.v==='kurallar')kurallar(r.m);else screen(r.m,r.id);
+  if(r.v!=='scr')main.scrollTop=0}
+var tH=document.getElementById('tHot'),tN=document.getElementById('tNote');
+tH.onclick=function(){st.hot=!st.hot;tH.setAttribute('aria-pressed',st.hot);var b=document.querySelector('.scr');if(b)b.classList.toggle('show',st.hot)};
+tN.onclick=function(){st.note=!st.note;tN.setAttribute('aria-pressed',st.note);main.classList.toggle('nonote',!st.note)};
+window.addEventListener('hashchange',render);render();
+})();
+</script>
+<noscript><p style="padding:20px">Bu önizleme JavaScript gerektirir.</p></noscript>
+</body>
+</html>

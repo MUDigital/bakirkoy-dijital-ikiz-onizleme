@@ -1,0 +1,22 @@
+html,body{height:100%;overflow:hidden;background:#e9f2ef!important}
+.shot{display:none!important;margin:0!important;position:absolute!important;left:0;top:0;transform-origin:0 0;box-shadow:0 0 0 1px #d3e4df}
+.shot.cur{display:flex!important}.shot.imgscr.cur{display:block!important}
+.hs{position:absolute;z-index:50;pointer-events:none;border-radius:6px;outline:0}
+.hs:focus-visible{box-shadow:0 0 0 3px #237568}
+.shot.ptr{cursor:pointer}
+.inp [contenteditable]{outline:0;cursor:text;white-space:nowrap;overflow:hidden}
+.inp:focus-within{border-color:#237568!important;box-shadow:0 0 0 3px rgba(35,117,104,.2)}
+#dm{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:900;font:12px/16px 'Segoe UI',Inter,system-ui,sans-serif}
+#dm>button{font:inherit;font-weight:600;color:#805719;background:#faf0dc;border:1px solid #ecd9ad;border-radius:999px;padding:4px 12px;min-height:26px;cursor:pointer}
+#dm>div{position:absolute;left:50%;transform:translateX(-50%);top:32px;background:#fff;border:1px solid #d3e4df;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.25);padding:6px;min-width:230px;display:none}
+#dm.open>div{display:block}
+#dm a{display:block;padding:8px 10px;border-radius:6px;color:#272725;text-decoration:none;font-size:14px;line-height:20px}
+#dm a:hover,#dm a:focus-visible{background:#e3f1ec;outline:0}
+#dm p{padding:6px 10px 8px;color:#5c706d;border-bottom:1px solid #d3e4df;margin-bottom:6px}
+#dd{position:fixed;inset:0;z-index:1000;background:rgba(39,39,37,.45);display:flex;align-items:center;justify-content:center;padding:16px;font:14px/20px 'Segoe UI',Inter,system-ui,sans-serif}
+#dd>div{background:#fff;border-radius:12px;max-width:420px;width:100%;padding:24px;box-shadow:0 20px 40px -12px rgba(0,0,0,.35)}
+#dd h2{font-size:18px;line-height:26px;font-weight:600;margin-bottom:8px;color:#272725}
+#dd p{color:#5c706d;margin-bottom:20px}
+#dd button{font:inherit;font-weight:600;float:right;min-height:40px;padding:0 18px;border-radius:6px;border:0;background:#237568;color:#fff;cursor:pointer}
+#dd button:focus-visible,#dm>button:focus-visible{outline:3px solid #237568;outline-offset:2px}
+#tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:950;background:#272725;color:#fff;border-radius:8px;padding:10px 16px;font:14px/20px 'Segoe UI',Inter,system-ui,sans-serif;max-width:90vw}
