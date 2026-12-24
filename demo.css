@@ -20,3 +20,8 @@ html,body{height:100%;overflow:hidden;background:#e9f2ef!important}
 #dd button{font:inherit;font-weight:600;float:right;min-height:40px;padding:0 18px;border-radius:6px;border:0;background:#237568;color:#fff;cursor:pointer}
 #dd button:focus-visible,#dm>button:focus-visible{outline:3px solid #237568;outline-offset:2px}
 #tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:950;background:#272725;color:#fff;border-radius:8px;padding:10px 16px;font:14px/20px 'Segoe UI',Inter,system-ui,sans-serif;max-width:90vw}
+#dp{position:absolute;z-index:60;background:#fff;border:1px solid #d3e4df;border-radius:6px;box-shadow:0 8px 20px -8px rgba(0,0,0,.25);padding:4px;font-size:14px;line-height:20px}
+#dp>div{height:36px;display:flex;align-items:center;padding:0 10px;border-radius:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dp>div:hover,#dp>div:focus{background:#e3f1ec;outline:0}#dp>div[aria-selected=true]{font-weight:600;color:#195b50}
+.mapbg,.mov{transition:transform .15s ease-out}
+@media (prefers-reduced-motion:reduce){.mapbg,.mov{transition:none}}
