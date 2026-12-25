@@ -69,7 +69,8 @@ var DOT='';function radioDots(g){[].forEach.call(g.querySelectorAll('.rdo'),func
 function choose(e){var x=e.target.closest('.sg,.tb');if(!x)return false;[].forEach.call(x.parentNode.children,function(c){c.classList.toggle('on',c===x)});return true}
 // bağlantısı olmayan düğmeler
 var ROUTE={pb:{'Yönetime dön':'02','Sorguyu değiştir':'04','Yeni ağaç':'13','Rapor oluştur':'11','Raporu oluştur':'11','Sorgula':'06','Haritayı aç':'03','Bilgileri tamamla':'08','Kaydı aç':'07'},
- fi:{'Yönetime dön':'08','Rapor oluştur':'09','Raporu oluştur':'09','Sorguyu değiştir':'02','Başka sokak':'02','Yeniden düzelt':'06','Kayıtlı ızgarayı aç':'04','Haritayı aç':'01'}}[D.key];
+ fi:{'Yönetime dön':'08','Rapor oluştur':'09','Raporu oluştur':'09','Sorguyu değiştir':'02','Başka sokak':'02','Yeniden düzelt':'06','Kayıtlı ızgarayı aç':'04','Haritayı aç':'01'},
+ is:{'Yönetime dön':'08','Rapor oluştur':'09','Raporu oluştur':'09','Haritayı aç':'01'}}[D.key];
 function plain(btn){var t=btn.textContent.trim(),here=cur.getAttribute('data-name');
   var trw=btn.closest('.tr');if(trw){var rr=rowTo(trw);if(rr===true)return;if(rr){jump(rr);return}}
   if(/opacity/.test(btn.getAttribute('style')||'')){toast('Bu düğme şu an pasif. Gerekli alanlar dolunca açılır.');return}
@@ -100,7 +101,7 @@ function userMenu(btn){closePop();var r=btn.getBoundingClientRect(),c=cur.getBou
   var a=el('div',{role:'menuitem',tabindex:'0'},D.key==='pb'?'mühendis':'mühendis');a.style.color='#5c706d';p.appendChild(a);
   var b=el('div',{role:'menuitem',tabindex:'0'},'Çıkış yap');b.onclick=function(){location.href='index.html#01'};b.onkeydown=function(e){if(e.key==='Enter')b.onclick()};p.appendChild(b);cur.appendChild(p);b.focus()}
 function note(h,t){var d=el('div',{id:'dd',role:'dialog','aria-modal':'true','aria-labelledby':'ddh'}),b=el('div');b.appendChild(el('h2',{id:'ddh'},h));b.appendChild(el('p',null,t));var k=el('button',{type:'button'},'Tamam');b.appendChild(k);d.appendChild(b);document.body.appendChild(d);k.focus();k.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==='Escape')d.remove();if(e.key==='Tab'){e.preventDefault();k.focus()}}}
-var nav=0;var HOME={pb:'03',fi:'01'}[D.key];function back(){if(nav>0)history.back();else if(cur.getAttribute('data-name')!==HOME)go(HOME);else toast('Ana harita ekranındasınız.')}
+var nav=0;var HOME={pb:'03',fi:'01',is:'01'}[D.key];function back(){if(nav>0)history.back();else if(cur.getAttribute('data-name')!==HOME)go(HOME);else toast('Ana harita ekranındasınız.')}
 // ekranlar arası geçiş alanları (klavye için odaklanabilir, fare için konum testi)
 function rehs(id){(D.hot[id]||[]).forEach(function(h){if(!shots[h[4]])return;var a=el('a',{class:'hs',href:'#'+h[4],'aria-label':'Devam: ekran '+h[4],style:'left:'+h[0]+'px;top:'+h[1]+'px;width:'+h[2]+'px;height:'+h[3]+'px'});a._h=h;shots[id].appendChild(a)})}
 for(var id in shots)rehs(id);
@@ -138,24 +139,25 @@ document.addEventListener('click',function(e){
   if((x=e.target.closest('.ly,.tr'))){var r=rowTo(x);if(r===true)return;if(r){jump(r);return}}
   if(e.target.closest('.cx'))return;});
 var TOOL={};[].forEach.call(document.querySelectorAll('.shot'),function(s){var id=s.getAttribute('data-name');if(/^[HB]/.test(id))return;[].forEach.call(s.querySelectorAll('.rt.on'),function(r){if(!TOOL[r.innerHTML])TOOL[r.innerHTML]=id})});
-var SIDE={'Ana sayfa':'index.html#02','Projeler':'index.html#02','Park ve Bahçeler':'index.html#15','Fen İşleri':'fen-isleri.html#08'};
+var SIDE={'Ana sayfa':'index.html#02','Projeler':'index.html#02','Park ve Bahçeler':'index.html#15','Fen İşleri':'fen-isleri.html#08','İmar ve Şehircilik':'imar.html#08'};
 function jump(u){var m=/^(.*\.html)#(.*)$/.exec(u);if(!m){go(u);return}var here=(location.pathname.split('/').pop()||'index.html');if(m[1]===here){if(m[2]!==cur.getAttribute('data-name'))go(m[2])}else location.href=u}
 function rowTo(x){var t=x.textContent;if(x.closest('.ov,.dlg'))return null;
-  if(D.key==='pb'){if(/Park ve Bahçeler envanteri/.test(t))return '03';if(/Yol ve altyapı envanteri/.test(t))return 'fen-isleri.html#01';
+  if(D.key==='pb'){if(/Park ve Bahçeler envanteri/.test(t))return '03';if(/Yol ve altyapı envanteri/.test(t))return 'fen-isleri.html#01';if(/Bina ve parsel inceleme/.test(t))return 'imar.html#01';
     if(/Eksik bilgi|Tür girilmedi/.test(t))return 'B4';if(/Ağaç [A-Z]-|Oyun grubu O-/.test(t))return /^(16|18|19|20)/.test(cur.getAttribute('data-name'))?'16':'07';if(/Kaldırım K-/.test(t))return '17';
     if(x.classList.contains('tr')){toast('Bu kayıt demoda yer almıyor.');return true}}
+  else if(D.key==='is'){if(/G-04\d\d/.test(t))return 'H1';if(/^\s*1045\d{4}/.test(t))return '03'}
   else{if(/^\s*(Box|Izgara|Baca|Yol kapağı|Yol YT)/.test(t))return '04';if(/Örnek .*(Sokak|Cadde)/.test(t)&&!/^\s*(Box|Izgara|Baca)/.test(t))return '03';
     if(/Ada \d+, parsel/.test(t)){toast('Parsel haritada vurgulandı.');return true}if(/sokak$/.test(t.trim())){toast('Bu yol tipindeki sokaklar haritada vurgulandı.');return true}}
   return null}
 // yönetim menüsüne öbür müdürlüğü ve projeler listesine Fen İşleri projesini ekle
-[].forEach.call(document.querySelectorAll('.shot .sgp'),function(g){var tt=g.querySelector('.sgt');if(!tt||tt.textContent.trim()!=='Müdürlükler')return;var it=g.querySelector('.si');if(!it)return;var other=D.key==='pb'?'Fen İşleri':'Park ve Bahçeler';if(g.textContent.indexOf(other)>-1)return;var c=it.cloneNode(true);c.classList.remove('on');c.querySelector('span').textContent=other;if(D.key==='pb')g.appendChild(c);else g.insertBefore(c,it)});
-if(D.key==='pb'&&shots['02']){var rw=[].filter.call(shots['02'].querySelectorAll('.tr'),function(r){return /Park ve Bahçeler envanteri/.test(r.textContent)})[0];if(rw){var c2=rw.cloneNode(true);c2.innerHTML=c2.innerHTML.replace(/Park ve Bahçeler envanteri/g,'Yol ve altyapı envanteri').replace(/Park ve Bahçeler/g,'Fen İşleri');rw.parentNode.insertBefore(c2,rw.nextSibling);[].forEach.call(shots['02'].querySelectorAll('div,span'),function(n){if(!n.children.length&&/^1–3 \/ 3 kayıt$/.test(n.textContent.trim()))n.textContent='1–4 / 4 kayıt'})}}
+var DEPT=['Park ve Bahçeler','Fen İşleri','İmar ve Şehircilik'];[].forEach.call(document.querySelectorAll('.shot .sgp'),function(g){var tt=g.querySelector('.sgt');if(!tt||tt.textContent.trim()!=='Müdürlükler')return;var it=g.querySelector('.si');if(!it)return;var have={};[].forEach.call(g.querySelectorAll('.si'),function(x){have[x.querySelector('span').textContent.trim()]=x});DEPT.forEach(function(n){var x=have[n];if(!x){x=it.cloneNode(true);x.classList.remove('on');x.querySelector('span').textContent=n}g.appendChild(x)})});
+if(D.key==='pb'&&shots['02']){var rw=[].filter.call(shots['02'].querySelectorAll('.tr'),function(r){return /Park ve Bahçeler envanteri/.test(r.textContent)})[0];if(rw){var c2=rw.cloneNode(true);c2.innerHTML=c2.innerHTML.replace(/Park ve Bahçeler envanteri/g,'Yol ve altyapı envanteri').replace(/Park ve Bahçeler/g,'Fen İşleri');rw.parentNode.insertBefore(c2,rw.nextSibling);[].forEach.call(shots['02'].querySelectorAll('div,span'),function(n){if(!n.children.length&&/^1–3 \/ 3 kayıt$/.test(n.textContent.trim()))n.textContent='1–5 / 5 kayıt'});var c3=rw.cloneNode(true);c3.innerHTML=c3.innerHTML.replace(/Park ve Bahçeler envanteri/g,'Bina ve parsel inceleme').replace(/Park ve Bahçeler/g,'İmar ve Şehircilik');rw.parentNode.insertBefore(c3,c2.nextSibling)}}
 [].forEach.call(document.querySelectorAll('.shot:not(.imgscr)'),function(s){ORIG[s.getAttribute('data-name')]=s.innerHTML.replace(/<a class="hs"[^>]*><\/a>/g,'')});
 document.addEventListener('mousemove',function(e){if(cur)cur.classList.toggle('ptr',(!!hit(e)||!!e.target.closest('.btn,.cb,.sw,.sg,.tb,.rdo,.cx,.lh,.drop,.rt,.si,.inp'))&&!e.target.closest('[contenteditable]'))});
 // demo menüsü
 var m=el('div',{id:'dm'}),mb=el('button',{type:'button','aria-expanded':'false','aria-haspopup':'true'},'Demo'),mp=el('div');
 mp.appendChild(el('p',null,'Tasarım demosu. Veriler örnektir, kayıt yapılmaz.'));
-[['index.html#01','Park ve Bahçeler'],['fen-isleri.html#01','Fen İşleri'],['ekip.html','Ekip görünümü: notlar ve açık kararlar']].forEach(function(x){mp.appendChild(el('a',{href:x[0]},x[1]))});
+[['index.html#01','Park ve Bahçeler'],['fen-isleri.html#01','Fen İşleri'],['imar.html#01','İmar ve Şehircilik'],['ekip.html','Ekip görünümü: notlar ve açık kararlar']].forEach(function(x){mp.appendChild(el('a',{href:x[0]},x[1]))});
 m.appendChild(mb);m.appendChild(mp);document.body.appendChild(m);
 function closeMenu(){m.classList.remove('open');mb.setAttribute('aria-expanded','false')}
 mb.onclick=function(){var o=m.classList.toggle('open');mb.setAttribute('aria-expanded',o)};

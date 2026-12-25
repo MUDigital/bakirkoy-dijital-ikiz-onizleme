@@ -1,6 +1,6 @@
 # Bakırköy Dijital İkiz: ekran önizlemesi
 
-Park ve Bahçeler ile Fen İşleri müdürlük ekranlarının tıklanabilir tasarım önizlemesi. Çalışan sistem değildir; ekranlardaki veriler örnektir.
+Park ve Bahçeler, Fen İşleri ile İmar ve Şehircilik müdürlük ekranlarının tıklanabilir tasarım önizlemesi. Çalışan sistem değildir; ekranlardaki veriler örnektir.
 
 - `index.html`: önizleme sayfası (harici bağımlılık yok)
 - `data.js`: ekran listesi, tıklanabilir alanlar, geliştirici notları ve açık kararlar
